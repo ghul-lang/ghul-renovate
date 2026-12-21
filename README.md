@@ -5,7 +5,7 @@ repositories.
 
 Everything is in two files:
 
-- `.github/workflows/renovate.yml` — runs Renovate every six hours, and on
+- `.github/workflows/renovate.yml` — runs Renovate every other day, and on
   demand with an optional dry run.
 - `.github/renovate-global.json5` — which repositories it updates and how it
   behaves. Commented throughout with the reasoning, including why some
