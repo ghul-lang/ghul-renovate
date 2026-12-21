@@ -42,6 +42,13 @@
     'ghul-lang/ghul-test',
     'ghul-lang/ghul-playground',
 
+    // ghul-cli publishes ghul.cli and ghul.repl, and ghul-raster ghul.raster.
+    // ghul-raster ends a chain: only ghul-dev and ghul-playground build
+    // against ghul.raster, and they publish nothing. ghul-cli is part of two
+    // cycles, cut in the package rules at the foot of this file.
+    'ghul-lang/ghul-cli',
+    'ghul-lang/ghul-raster',
+
     // Itself, so the actions its own workflow pins stay current. It publishes
     // nothing and nothing builds against it, so it cannot be part of a loop.
     'ghul-lang/ghul-renovate',
@@ -298,7 +305,7 @@
       allowedVersions: '<8.0.0',
     },
 
-    // The three rules below are what let ghul be updated here at all. They
+    // The rules below are what let ghul be updated here at all. They
     // come last because a later rule wins, and each one overrides the grouping
     // above for a single package in a single repository.
     {
@@ -343,6 +350,37 @@
       matchPackageNames: ['ghul.test'],
       groupName: 'ghul.test',
       automerge: false,
+    },
+    {
+      // The cut in the cycle through ghul-cli. ghul publishes ghul.compiler,
+      // ghul-cli updates itself against it and publishes ghul.cli, and ghul
+      // runs ghul.cli - so merging here would close that ring as well. As
+      // with ghul.test above, the update is offered and waits: ghul runs
+      // ghul.cli only to check its project manifest, so its version affects
+      // nothing ghul ships.
+      matchRepositories: ['ghul-lang/ghul'],
+      matchPackageNames: ['ghul.cli'],
+      groupName: 'ghul.cli',
+      automerge: false,
+    },
+    {
+      // The cut in the cycle between ghul-cli and ghul-test, each of which
+      // runs the other's package: ghul-test builds its suites with ghul.cli,
+      // and ghul-cli runs its tests with ghul.test. ghul-cli's side is the
+      // one left to a person, for the same reason as in ghul: the test
+      // runner decides how the tests run, not what ghul-cli ships.
+      matchRepositories: ['ghul-lang/ghul-cli'],
+      matchPackageNames: ['ghul.test'],
+      groupName: 'ghul.test',
+      automerge: false,
+    },
+    {
+      // ghul-cli's required checks are a subset of its jobs, and a release
+      // build has failed on a job no rule requires. GitHub's auto-merge waits
+      // only for the required checks; with this off, Renovate merges in a
+      // later run, once every check on the branch has passed.
+      matchRepositories: ['ghul-lang/ghul-cli'],
+      platformAutomerge: false,
     },
 
     // ghul-vsce publishes the extension to the Marketplace, Open VSX and npm

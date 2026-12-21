@@ -91,6 +91,8 @@ jobs:
           ghul-web-api
           ghul-test
           ghul-playground
+          ghul-cli
+          ghul-raster
           ghul-renovate
 
     - name: Renovate
