@@ -188,6 +188,22 @@
       versioningTemplate: 'semver',
     },
     {
+      customType: 'regex',
+      managerFilePatterns: ['/(^|/)(compile|analyse)-service/Dockerfile$/'],
+      matchStrings: ['ARG GHUL_RASTER_VERSION=(?<currentValue>\\S+)'],
+      depNameTemplate: 'ghul.raster',
+      datasourceTemplate: 'nuget',
+      versioningTemplate: 'semver',
+    },
+    {
+      customType: 'regex',
+      managerFilePatterns: ['/(^|/)(compile|analyse)-service/Dockerfile$/'],
+      matchStrings: ['ARG GHUL_TESTING_VERSION=(?<currentValue>\\S+)'],
+      depNameTemplate: 'ghul.testing',
+      datasourceTemplate: 'nuget',
+      versioningTemplate: 'semver',
+    },
+    {
       // The runner names its runtime in the .ghulproj itself, there being no
       // Directory.Packages.props beside it to carry the version.
       customType: 'regex',
