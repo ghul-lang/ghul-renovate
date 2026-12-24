@@ -93,6 +93,7 @@ jobs:
           ghul-playground
           ghul-cli
           ghul-raster
+          ghul-testing
           ghul-renovate
 
     - name: Renovate
