@@ -49,6 +49,10 @@
     'ghul-lang/ghul-cli',
     'ghul-lang/ghul-raster',
 
+    // ghul-testing publishes ghul.testing. Of the repositories listed, only
+    // ghul-playground pins that, and it publishes nothing, so this chain ends.
+    'ghul-lang/ghul-testing',
+
     // Itself, so the actions its own workflow pins stay current. It publishes
     // nothing and nothing builds against it, so it cannot be part of a loop.
     'ghul-lang/ghul-renovate',
