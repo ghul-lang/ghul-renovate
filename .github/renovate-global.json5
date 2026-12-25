@@ -370,6 +370,10 @@
       matchPackageNames: ['ghul.test'],
       groupName: 'ghul.test',
       automerge: false,
+      // Nothing merges this one by itself, so keeping it level with main gains
+      // nothing, and in ghul each rebase is a full CI run. Whoever merges it
+      // brings it up to date first.
+      rebaseWhen: 'conflicted',
     },
     {
       // The cut in the cycle through ghul-cli. ghul publishes ghul.compiler,
@@ -382,6 +386,8 @@
       matchPackageNames: ['ghul.cli'],
       groupName: 'ghul.cli',
       automerge: false,
+      // As for ghul.test: a rebase nobody asked for costs a full CI run.
+      rebaseWhen: 'conflicted',
     },
     {
       // The cut in the cycle between ghul-cli and ghul-test, each of which
